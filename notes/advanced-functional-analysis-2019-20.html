@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Silvio Fanzon">
+<meta name="dcterms.date" content="2019-09-22">
+<meta name="description" content="Webpage of the Course MAT.405UB WS 2019/20">
+
+<title>Advanced Functional Analysis – Silvio Fanzon</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/img/brand/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-19a5509b2d250def89d49a4c81df7bfa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-ae22dcca5660fb3e5a0ba54b028a440d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-19a5509b2d250def89d49a4c81df7bfa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+(function () {
+  const navigation = window.performance.getEntriesByType('navigation')[0];
+  if (navigation?.type !== 'back_forward') return;
+
+  const key = `scroll-position:${window.location.pathname}${window.location.search}`;
+  try {
+    const position = JSON.parse(window.sessionStorage.getItem(key));
+    if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.y)) return;
+    document.documentElement.dataset.sfRestoringScroll = 'true';
+    document.documentElement.style.visibility = 'hidden';
+  } catch (_) {
+    // Storage can be unavailable in private or locked-down browser contexts.
+  }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="/site-shell/site.css"></head>
+
+<body class="nav-fixed standard-page note-page notes-detail-page quarto-light"><header class="site-header"> <nav class="site-navbar" aria-label="Primary navigation"> <a class="site-brand" href="/">Silvio Fanzon</a> <div class="navbar-links" id="navbar-links"> <a href="/about/"> <span>About</span> </a><a href="/projects/" data-nav-section="projects"> <span>Projects</span> </a><a href="/expertise/"> <span>Expertise</span> </a><a href="/cv/"> <span>CV</span> </a><a href="/publications/"> <span>Publications</span> </a><a href="/teaching/"> <span>Teaching</span> </a><a href="/news/"> <span>News</span> </a> <details class="navbar-menu-dropdown" data-navbar-dropdown> <summary> <span>More</span> </summary> <div class="navbar-dropdown"> <a href="/notes/" data-nav-section="notes"> <span>Notes</span> </a><a href="/research/"> <span>Research</span> </a><a href="/presentations/"> <span>Presentations</span> </a><a href="/supervision/"> <span>Supervision</span> </a><a href="/contact/"> <span>Contact</span> </a> </div> </details> </div> <div class="navbar-controls"> <button class="search-toggle" type="button" aria-label="Search site" aria-haspopup="dialog" aria-controls="site-search-dialog"></button> <dialog class="site-search-dialog" id="site-search-dialog" aria-label="Search site-wide"> <div class="site-search-panel"> <label class="site-search-label" for="site-search-input">Search site-wide</label> <input id="site-search-input" class="site-search-input" type="search" autocomplete="off" placeholder="Search site-wide"> <button class="site-search-close" type="button" aria-label="Close search">Close</button> <div class="site-search-results" aria-live="polite"></div> </div> </dialog> <script type="module">const S=()=>{const d=document.querySelector(".search-toggle"),t=document.querySelector("#site-search-dialog"),y=document.querySelector(".site-search-close"),l=document.querySelector("#site-search-input"),n=document.querySelector(".site-search-results");let v,s=0;const C="/pagefind/pagefind.js",L=()=>v??=import(C),u=e=>{if(!n)return;n.replaceChildren();const r=document.createElement("p");r.className="site-search-message",r.textContent=e,n.append(r)},p=async()=>{const e=l?.value.trim()??"",r=++s;if(!e){n?.replaceChildren();return}n?.replaceChildren();try{const x=await(await L()).search(e),m=await Promise.all(x.results.slice(0,12).map(c=>c.data()));if(r!==s||!n)return;if(n.replaceChildren(),!m.length){u("No results found.");return}const i=document.createElement("ol");i.className="site-search-result-list";for(const c of m){const h=document.createElement("li"),a=document.createElement("a");a.href=c.url,a.textContent=c.meta.title||c.url;const f=document.createElement("p");f.textContent=c.excerpt.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(),a.append(f);const g=c.anchors?.[0]?.text||c.url;if(g){const E=document.createElement("span");E.textContent=g,a.append(E)}h.append(a),i.append(h)}n.append(i)}catch{r===s&&u("Search is temporarily unavailable.")}},q=()=>{t?.open||t?.showModal(),p(),requestAnimationFrame(()=>l?.focus())},o=()=>t?.close();d?.addEventListener("click",q),y?.addEventListener("click",o),l?.addEventListener("input",p),t?.addEventListener("click",e=>{e.target===t&&o()}),t?.addEventListener("cancel",e=>{e.preventDefault(),o()}),t?.addEventListener("close",()=>{s+=1,d?.focus()}),document.addEventListener("keydown",e=>{e.key!=="Escape"||!t?.open||(e.preventDefault(),o())},!0)};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",S,{once:!0}):S();</script> <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch colour theme"></button> <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navbar-links"> <span class="menu-icon" aria-hidden="true"></span> </button> </div> </nav> </header> <script type="module">const b=()=>{const a=document.documentElement,l=document.querySelector(".theme-toggle"),o=document.querySelector(".menu-toggle"),n=document.querySelector("#navbar-links"),g=n?.querySelector('[data-nav-section="projects"]'),u=n?.querySelector('[data-nav-section="notes"]'),S=u?.closest("[data-navbar-dropdown]")?.querySelector("summary"),v=()=>window.quartoToggleColorScheme,d=()=>{const t=a.dataset.theme==="dark"?"Switch to light mode":"Switch to dark mode";l?.setAttribute("aria-label",t),l?.setAttribute("title",t)},f=()=>{const e=document.body.classList.contains("quarto-dark");a.dataset.theme=e?"dark":"light",a.style.colorScheme=e?"dark":"light",localStorage.setItem("theme",e?"dark":"light"),d()};l?.addEventListener("click",()=>{const e=v();if(e){e(),f();return}const t=a.dataset.theme==="dark"?"light":"dark";a.dataset.theme=t,a.style.colorScheme=t,localStorage.setItem("theme",t),d()}),o?.addEventListener("click",()=>{const e=o.getAttribute("aria-expanded")!=="true";o.setAttribute("aria-expanded",String(e)),o.setAttribute("aria-label",e?"Close navigation":"Open navigation"),n?.classList.toggle("is-open",e)});const m=()=>window.matchMedia("(min-width: 992px) and (hover: hover)").matches,k=[...n?.querySelectorAll("[data-navbar-dropdown]")??[]],p=e=>{k.forEach(t=>{t!==e&&(t.open=!1)})},L=e=>{const t=e.querySelector("summary");let c,r=!1;const h=()=>{c!==void 0&&window.clearTimeout(c),c=void 0};e.addEventListener("pointerenter",()=>{m()&&(h(),e.open||(p(e),e.open=!0,r=!0))}),e.addEventListener("toggle",()=>{if(e.open){p(e);return}r=!1,h()}),e.addEventListener("pointerleave",()=>{m()&&(h(),c=window.setTimeout(()=>{e.open=!1,r=!1},120))}),t?.addEventListener("click",i=>{!m()||!e.open||!r||(i.preventDefault(),r=!1)}),e.addEventListener("keydown",i=>{i.key!=="Escape"||!e.open||(i.preventDefault(),e.open=!1,r=!1,t?.focus())})};k.forEach(L);const y=v(),s=window.location.pathname.replace(/\/+$/,"")||"/",q=s==="/projects"||s.startsWith("/projects/"),A=s==="/notes"||s.startsWith("/notes/");if(q?g?.setAttribute("aria-current","page"):g?.removeAttribute("aria-current"),A?(u?.setAttribute("aria-current","page"),S?.setAttribute("aria-current","page")):u?.removeAttribute("aria-current"),y){const e=localStorage.getItem("theme"),t=document.body.classList.contains("quarto-dark");(e==="dark"||e==="light")&&e==="dark"!==t&&y(),f()}else d()};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",b,{once:!0}):b();</script> <span class="quarto-color-scheme-toggle" hidden aria-hidden="true"></span><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#general-information" id="toc-general-information" class="nav-link active" data-scroll-target="#general-information">General Information</a></li>
+  <li><a href="#lectures-calendar" id="toc-lectures-calendar" class="nav-link" data-scroll-target="#lectures-calendar">Lectures Calendar</a></li>
+  <li><a href="#topics" id="toc-topics" class="nav-link" data-scroll-target="#topics">Topics</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#exercise-sheets" id="toc-exercise-sheets" class="nav-link" data-scroll-target="#exercise-sheets">Exercise Sheets</a></li>
+  <li><a href="#final-exam" id="toc-final-exam" class="nav-link" data-scroll-target="#final-exam">Final Exam</a></li>
+  <li><a href="#assessment" id="toc-assessment" class="nav-link" data-scroll-target="#assessment">Assessment</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Advanced Functional Analysis</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Teaching</div>
+    <div class="quarto-category">Course Archive</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Webpage of the Course MAT.405UB WS 2019/20
+  </div>
+</div>
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Author</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author"><a href="https://www.silviofanzon.com/">Silvio Fanzon</a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            University of Graz, Austria
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 22, 2019</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="general-information" class="level2">
+<h2 class="anchored" data-anchor-id="general-information">General Information</h2>
+<p>Welcome to the Practical Course of Advanced Functional Analysis <a href="https://online.uni-graz.at/kfu_online/ee/ui/ca2/app/desktop/#/slc.tm.cp/student/courses/584594?$ctx=design=ca;lang=de&amp;$scrollTo=toc_overview&amp;ctx=design=ca;lang=en&amp;scrollTo=toc_overview">MAT.405UB</a> for the Master Degree in Mathematics at the University of Graz. This is the companion module to the theoretical course Advanced Functional Analysis <a href="https://online.uni-graz.at/kfu_online/ee/ui/ca2/app/desktop/#/slc.tm.cp/student/courses/584593?$ctx=design=ca;lang=en&amp;$scrollTo=toc_overview">MAT.404UB</a>. Exercise sheets will be released every two weeks which will cover practicals aspect of the topics covered in MAT.404UB. - <strong>Lecturer</strong>: Dr Silvio Fanzon - <strong>Email</strong>: <a href="mailto:Silvio.Fanzon@uni-graz.at">Silvio.Fanzon@uni-graz.at</a> - <strong>Office</strong>: Room 501, Department of Mathematics &amp; Scientific Computing</p>
+<p>Please do not hesitate to email me with any questions you have regarding the module or the exercises.</p>
+</section>
+<section id="lectures-calendar" class="level2">
+<h2 class="anchored" data-anchor-id="lectures-calendar">Lectures Calendar</h2>
+<p>We have one lecture every two weeks. The lectures are two hours long, and are roughly every second Mondday from 10:00 to 12:00. In addition there will be a written exam at the end of the course. These are the dates: - <strong>Lecture 1</strong>: 14 October 2019 - <strong>Lecture 2</strong>: 28 October 2019 - <strong>Lecture 3</strong>: 11 November 2019 - <strong>Lecture 4</strong>: 25 November 2019 - <strong>Lecture 5</strong>: 9 December 2019 - <strong>Lecture 6</strong>: 20 January 2020 - <strong>Exam</strong>: 27 January 2020</p>
+</section>
+<section id="topics" class="level2">
+<h2 class="anchored" data-anchor-id="topics">Topics</h2>
+<ul>
+<li><strong>Linear operators</strong>: compact operators, spectral theory, unbounded operators and their adjoints, spectral theorem for self adjoint operators.</li>
+<li><strong>Topology of vector spaces</strong>: locally convex spaces, weak topologies, compactness, reflexivity.</li>
+<li><strong>Function spaces</strong>: <span class="math display">\[L^p\]</span> spaces, distributions, Sobolev spaces and embedding theorems.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><strong>Functional Analysis</strong>: I will mainly follow Conway <span class="citation" data-cites="conway">(<a href="#ref-conway" role="doc-biblioref">Conway 1997</a>)</span>. Additional references will be taken from Rudin <span class="citation" data-cites="rudin-functional">(<a href="#ref-rudin-functional" role="doc-biblioref">Rudin 1991</a>)</span> and Bressan <span class="citation" data-cites="bressan">(<a href="#ref-bressan" role="doc-biblioref">Bressan 2013</a>)</span></li>
+<li><strong>Calculus in Normed Spaces</strong>: Mainly following Kesavan <span class="citation" data-cites="kesavan">(<a href="#ref-kesavan" role="doc-biblioref">Kesavan 2004</a>)</span></li>
+<li><strong><span class="math display">\[L^p\]</span> spaces</strong>: I will follow the construction of Rudin <span class="citation" data-cites="rudin">(<a href="#ref-rudin" role="doc-biblioref">Rudin 2001</a>)</span></li>
+<li><strong>Sobolev spaces</strong>: The main references are Leoni <span class="citation" data-cites="leoni">(<a href="#ref-leoni" role="doc-biblioref">Leoni 2017</a>)</span> and Brezis <span class="citation" data-cites="brezis">(<a href="#ref-brezis" role="doc-biblioref">Brezis 2011</a>)</span></li>
+<li><strong>Distributions</strong>: The excellent book by Mitrea <span class="citation" data-cites="mitrea">(<a href="#ref-mitrea" role="doc-biblioref">Mitrea 2018</a>)</span></li>
+</ul>
+</section>
+<section id="exercise-sheets" class="level2">
+<h2 class="anchored" data-anchor-id="exercise-sheets">Exercise Sheets</h2>
+<div class="line-block"><strong>Due date</strong> | <strong>Exercise Sheet</strong> | <strong>Topics</strong> |</div>
+<p>|: ———— |:————- |:———- | | 14 October | <a href="../assets/pdf/teaching/2019-Advanced-Functional-Analysis/ex_01.pdf">Sheet 1</a> | <span class="math display">\[L^p\]</span> spaces. Lax-Milgram | | 28 October | <a href="../assets/pdf/teaching/2019-Advanced-Functional-Analysis/ex_02.pdf">Sheet 2</a> | Convolutions. Mollifiers. Sobolev spaces | | 11 November | <a href="../assets/pdf/teaching/2019-Advanced-Functional-Analysis/ex_03.pdf">Sheet 3</a> | Sobolev spaces. Elliptic PDEs. Partitions of unity | | 25 November | <a href="../assets/pdf/teaching/2019-Advanced-Functional-Analysis/ex_04.pdf">Sheet 4</a> | Sobolev embeddings. TVS. Minkowski functionals | | 9 December | <a href="../assets/pdf/teaching/2019-Advanced-Functional-Analysis/ex_05.pdf">Sheet 5</a> | Locally convex spaces. Weak topologies | | 20 January | <a href="../assets/pdf/teaching/2019-Advanced-Functional-Analysis/ex_06.pdf">Sheet 6</a> | Distributions. Compact operators. Spectral theory |</p>
+</section>
+<section id="final-exam" class="level2">
+<h2 class="anchored" data-anchor-id="final-exam">Final Exam</h2>
+<p>The exam will contain 6 problems. You should choose 4 problems to solve, each graded from 0 to 25 points. You should state which problems you are going to solve. If more than 4 problems are solved, your final grade will be computed by summing the worst 4 scores. For grading, problems and sub-questions within the problems are considered independent. For example, if you only solve point (c) in Problem 1 and you have not solved (a) and (b), you will be awarded 5 points for Problem 1. The hints are there to help you, but of course you may solve the exercises in whichever way you prefer. You may use your solutions to the problems in the Exercise Course, as well as the notes from the course <a href="https://online.uni-graz.at/kfu_online/ee/ui/ca2/app/desktop/#/slc.tm.cp/student/courses/584593?$ctx=design=ca;lang=en&amp;$scrollTo=toc_overview">MAT.404UB</a>. You will have 2 hours and 30 minutes to solve the exam.</p>
+<ul>
+<li><a href="../assets/pdf/teaching/2019-Advanced-Functional-Analysis/Exam.pdf">Exam Paper</a></li>
+</ul>
+</section>
+<section id="assessment" class="level2">
+<h2 class="anchored" data-anchor-id="assessment">Assessment</h2>
+<p>Two weeks before Lecure x I will upload an exercise sheet on this page. This has to be solved by the day Lecture x happens. You are required to upload your solutions in Moodle as a single pdf file (scans of handwritten solutions or latex) before Lecture x starts.</p>
+<ul>
+<li>At the beginning of each class, a form will be handed out in which every student has to declare which problems they solved. Based on this, some students will be called at the blackboard to solve one of the exercises they declared. If the exercise is correctly solved, the student will get all the points corresponding to the declared exercises. The points awarded for each exercise will be specified in the exercise sheet.</li>
+<li>If any of the students is not able to present at the blackboard (for a valid reason), I will manually correct one exercise chosen at random among the declared ones; if it is properly solved, the student will get all the points from the declared exercises.</li>
+<li>If a student cannot come to the exercise lecture, I will correct some of the submitted exercises to grade him. Please, when doing so, write down in the submission box which exercises were solved.</li>
+<li>If a student declares an exercise that was not solved, there will be 0 points for that exercise sheet.</li>
+</ul>
+<p>There will be an exam at the end of the semester. The final percentage will be the average between exam points and exercise points (in percentage), and it will be translated into a grade according to the table below. A pass will be granted for a grade of 4 or better.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Percentage</strong></th>
+<th style="text-align: center;">0-49%</th>
+<th style="text-align: center;">50-59%</th>
+<th style="text-align: center;">60-74%</th>
+<th style="text-align: center;">75-89%</th>
+<th style="text-align: center;">90-100%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Grade</strong></td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note</strong>: Every student needs to present at least 3 times during the semester.</p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bressan" class="csl-entry" role="listitem">
+Bressan, Alberto. 2013. <em>Lecture Notes on Functional Analysis</em>. American Mathematical Society.
+</div>
+<div id="ref-brezis" class="csl-entry" role="listitem">
+Brezis, H. 2011. <em>Functional Analysis, Sobolev Spaces and PDE</em>. Springer.
+</div>
+<div id="ref-conway" class="csl-entry" role="listitem">
+Conway, J. B. 1997. <em>A Course in Functional Analysis, Second Edition</em>. Springer.
+</div>
+<div id="ref-kesavan" class="csl-entry" role="listitem">
+Kesavan, S. 2004. <em>Nonlinear Functional Analysis, a First Course</em>. Hindustan Book Agency.
+</div>
+<div id="ref-leoni" class="csl-entry" role="listitem">
+Leoni, Giovanni. 2017. <em>A First Course in Sobolev Spaces, Second Edition</em>. Second Edition. American Mathematical Society.
+</div>
+<div id="ref-mitrea" class="csl-entry" role="listitem">
+Mitrea, Dorina. 2018. <em>Distributions, Partial Differential Equations, and Harmonic Analysis. Second Edition</em>. Springer.
+</div>
+<div id="ref-rudin" class="csl-entry" role="listitem">
+Rudin, W. 2001. <em>Real and Complex Analysis</em>. McGraw-Hill.
+</div>
+<div id="ref-rudin-functional" class="csl-entry" role="listitem">
+Rudin, Walter. 1991. <em>Functional Analysis, Second Edition</em>. McGraw-Hill.
+</div>
+</div></section></div></main> <!-- /main -->
+
+<script>
+(function(){
+  const scrollPositionKey = `scroll-position:${window.location.pathname}${window.location.search}`;
+
+  function saveScrollPosition() {
+    try {
+      window.sessionStorage.setItem(scrollPositionKey, JSON.stringify({
+        x: window.scrollX,
+        y: window.scrollY
+      }));
+    } catch (_) {
+      // Storage can be unavailable in private or locked-down browser contexts.
+    }
+  }
+
+  window.addEventListener('pagehide', function(event) {
+    saveScrollPosition();
+    if (event.persisted) document.documentElement.style.visibility = 'hidden';
+  });
+  document.addEventListener('click', function(event) {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[href]');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+    saveScrollPosition();
+  }, true);
+
+  window.addEventListener('pageshow', function(event) {
+    const navigation = window.performance.getEntriesByType('navigation')[0];
+    if (!event.persisted && navigation?.type !== 'back_forward') return;
+
+    let position;
+    try {
+      position = JSON.parse(window.sessionStorage.getItem(scrollPositionKey));
+    } catch (_) {
+      return;
+    }
+    if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.y)) return;
+
+    // Quarto's Safari workaround scrolls to the top after 40 ms.
+    window.setTimeout(function() {
+      const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo({left: position.x, top: position.y, behavior: 'auto'});
+      document.documentElement.style.scrollBehavior = previousScrollBehavior;
+      document.documentElement.style.visibility = '';
+      delete document.documentElement.dataset.sfRestoringScroll;
+    }, 80);
+  });
+
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function(header) {
+    header.setAttribute('role', 'button');
+    header.setAttribute('tabindex', '0');
+    header.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        header.click();
+      }
+    });
+  });
+
+  document.querySelectorAll('pre').forEach(function(region) {
+    if (region.scrollWidth > region.clientWidth || region.scrollHeight > region.clientHeight) {
+      region.setAttribute('tabindex', '0');
+    }
+  });
+
+})();
+</script>
+<script>
+(function () {
+  let scheduled = false;
+
+  function namespaceSvgIds(svg, index) {
+    if (svg.dataset.namespacedIds === 'true') return;
+    const prefix = `note-diagram-${index}-`;
+    const ids = new Map();
+
+    svg.querySelectorAll('[id]').forEach(function (element) {
+      const oldId = element.id;
+      const newId = prefix + oldId;
+      ids.set(oldId, newId);
+      element.id = newId;
+    });
+
+    if (!ids.size) return;
+    svg.querySelectorAll('*').forEach(function (element) {
+      for (const attribute of element.attributes) {
+        let value = attribute.value;
+        if (attribute.name === 'aria-labelledby' || attribute.name === 'aria-describedby') {
+          value = value.split(/\s+/).map(id => ids.get(id) || id).join(' ');
+        }
+        ids.forEach(function (newId, oldId) {
+          value = value
+            .replaceAll(`url(#${oldId})`, `url(#${newId})`)
+            .replaceAll(`#${oldId}`, `#${newId}`)
+            .replaceAll(`${oldId}.`, `${newId}.`);
+        });
+        if (value !== attribute.value) element.setAttribute(attribute.name, value);
+      }
+    });
+    svg.dataset.namespacedIds = 'true';
+  }
+
+  function namespaceMermaidDiagrams() {
+    scheduled = false;
+    document.querySelectorAll('.cell-output-display svg').forEach(namespaceSvgIds);
+  }
+
+  function scheduleNamespace() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(namespaceMermaidDiagrams);
+  }
+
+  new MutationObserver(scheduleNamespace).observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+  document.addEventListener('DOMContentLoaded', scheduleNamespace);
+  scheduleNamespace();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/www\.silviofanzon\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<footer class="site-footer" role="contentinfo"> <div class="site-footer-inner"> <div class="site-footer-identity"> <strong>Silvio Fanzon</strong> <span>Applied mathematician</span> </div> <nav class="site-footer-links" aria-label="Footer"> <a href="mailto:s.fanzon@gmail.com">Email</a> <a href="/cv/">CV</a> <a href="https://www.linkedin.com/in/fanzon" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/sfanzon" target="_blank" rel="noopener">GitHub</a> <a href="https://scholar.google.com/citations?user=9yJyLsoAAAAJ" target="_blank" rel="noopener">Scholar</a> <a href="/contact/">Contact</a> </nav> <div class="site-footer-meta"> <span>&copy; 2026 Silvio Fanzon</span> <span>Designed &amp; developed by Silvio Fanzon</span> <span><a href="https://github.com/sfanzon" target="_blank" rel="noopener">Source code</a></span> </div> </div> </footer> <button class="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"> <span aria-hidden="true">↑</span> </button> <script type="module">const c=()=>{const e=document.querySelector(".back-to-top");if(!e||e.dataset.initialised==="true")return;e.dataset.initialised="true";const a=window.matchMedia("(prefers-reduced-motion: reduce)"),i=document.querySelector(".site-footer");let t=!1,n=18;const d=()=>{if(!i)return;const o=i.getBoundingClientRect().top+window.scrollY;e.style.top=`${o-e.offsetHeight-n}px`},l=o=>{!i||o===t||(t=o,e.classList.toggle("is-docked",t),t?d():e.style.removeProperty("top"))},s=(o=!1)=>{const r=window.scrollY>=600;e.classList.toggle("is-visible",r),e.setAttribute("aria-hidden",String(!r)),e.tabIndex=r?0:-1,i&&(t||(n=Number.parseFloat(getComputedStyle(e).bottom)||n),l(i.getBoundingClientRect().top<=window.innerHeight),o&&t&&d())};e.addEventListener("click",()=>{window.scrollTo({top:0,behavior:a.matches?"auto":"smooth"})}),window.addEventListener("scroll",()=>s(),{passive:!0}),window.addEventListener("resize",()=>s(!0)),s()};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",c,{once:!0}):c();</script></body></html>
