@@ -1,0 +1,1 @@
+const t="/website-public".replace(/\/+$/,""),r=s=>/^(https?:|mailto:|tel:)/.test(s)?s:s===t||s.startsWith(`${t}/`)?s||"/":`${t}${s.startsWith("/")?s:`/${s}`}`,e=s=>(s===t||s.startsWith(`${t}/`)?s.slice(t.length):s).replace(/\/+$/,"")||"/";export{e as r,r as u};
