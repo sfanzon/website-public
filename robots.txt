@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.silviofanzon.com/sitemap.xml
+Sitemap: https://www.silviofanzon.com/website-publicsitemap.xml
